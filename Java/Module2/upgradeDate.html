@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script type="text/javascript">
+    var today = new Date();
+    var UpgradeDay = new Date("November 1, 2020");
+    var msPerDay = 24 * 60 * 60 * 1000 ;
+    var timeLeft = (UpgradeDay.getTime() -today.getTime());
+    var days = timeLeft / msPerDay;
+    var daysLeftG1 = Math.floor(days);
+    var daysLeftG2 = daysLeftG1 + 2;
+    var daysLeftG3 = daysLeftG1 + 5;
+    var daysLeftG4 = daysLeftG1 + 8;
+    var daysLeftG5 = daysLeftG1 + 10;
+    document.write("<h2>We will be upgrading the OS for all computers in our organization.</h2>");
+    document.write("<h3>Upgrades will begin on " + UpgradeDay + ".</h3>");
+    document.write("<p>There are " + daysLeftG1 + " days until computers in Group 1 are upgraded.");
+    document.write("<br>There are " + daysLeftG2 + " days until computers in Group 2 are upgraded.");
+    document.write("<br>There are " + daysLeftG3 + " days until computers in Group 3 are upgraded.");
+    document.write("<br>There are " + daysLeftG4 + " days until computers in Group 4 are upgraded.");
+    document.write("<br>There are " + daysLeftG5 + " days until computers in Group 5 are upgraded.");
+</script>
+</body>
+</html>

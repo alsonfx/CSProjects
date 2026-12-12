@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","u":"allclasses-index.html"},{"p":"RecipeManager","l":"Ingredient"},{"p":"RecipeManager","l":"Recipe"},{"p":"<Unnamed>","l":"Recipe_Test"},{"p":"RecipeManager","l":"RecipeBox"},{"p":"<Unnamed>","l":"RecipeManager"}];updateSearchResults();

@@ -1,0 +1,17 @@
+inputs = [int(line.strip().replace("L", "-").replace("R", "")) for line in open(0)]
+dial = 50
+count = 0
+
+for i in inputs:
+    if i < 0:
+        div, mod = divmod(i, -100)
+        count += div
+        if dial != 0 and dial + mod <= 0:
+            count += 1
+    else:
+        div, mod = divmod(i, 100)
+        count += div
+        if dial + mod >= 100:
+            count += 1
+
+    dial = (dial + i) % 100
