@@ -1,31 +1,29 @@
-using Base: EachLine
-filename = "input.txt"
+filename = joinpath(@__DIR__, "input.txt")
 
-# Read each line in file and convert into an array of integers
+# Read each non-empty line in file and convert into a vector of integers
 function create_banks(filename)
-  open(filename) do f
-    banks = Vector()
-
-    while ! eof(f)
-      bank = readline(f)
-      push!(banks, bank)
-    end
-
-    return map(x -> parse.(Int, x), split.(banks, ""))
-  end
+  return [parse.(Int, collect(strip(line))) for line in eachline(filename) if !isempty(strip(line))]
 end
 
+# input: array of arrays of integers, number of digits k
+# output: sum of all maximum k-digit numbers that can be formed
+#         from left to right of each array
+function max_jolts(banks, k)
+  total = Int64(0)
 
-function max_jolts1(banks)
-  first, second = 0, 0
-  
   for bank in banks
-    max_i = argmax(bank[1:end-1])
-    first = bank[max_i]
-    second = maximum(getindex(bank, max_i+1:lastindex(bank)))
+    val = Int64(0)
+    max_i = 0
+    for n in (k - 1):-1:0
+      max_i += argmax(@view bank[max_i+1:end-n])
+      val = 10 * val + bank[max_i]
+    end
+    total += val
   end
 
-  return parse(Int, string(first, second))
+  return total
 end
 
-max_jolts1(create_banks(filename))
+banks = create_banks(filename)
+println(max_jolts(banks, 2))
+println(max_jolts(banks, 12))
